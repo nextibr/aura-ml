@@ -1,0 +1,38 @@
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Python / ML
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dados e artefatos pesados (versionados no S3 {env}-aura-ml)
+data-engine/data/
+training/artifacts/
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.jsonl
+
+# Sistema Operacional / IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+.import_linter_cache/

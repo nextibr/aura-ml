@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+data-engine/data
+training/artifacts
+*.onnx
+*.pt
+*.safetensors
+.env
+.env.*
