@@ -1,8 +1,11 @@
 import logging
+import re
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from hypothesis import given, settings
+from hypothesis import strategies as st
 from pydantic import BaseModel
 
 from aura_core.anonymization.domain.errors import BatchTooLargeError
@@ -72,3 +75,37 @@ def test_unexpected_error_returns_internal_error_without_text(
     assert response.json()["error"]["correlation_id"] == response.headers["x-correlation-id"]
     assert SECRET_TEXT not in response.text
     assert SECRET_TEXT not in caplog.text
+
+
+# Feature: ingestion-module, Property 11: Correlation id do ML
+# Validates: Requirements 9.7, 9.8, 9.9
+_SAFE_PATTERN = re.compile(r"[A-Za-z0-9._-]{1,64}")
+_PROPERTY_CLIENT = build_client()
+_correlation_ids = st.one_of(
+    st.text(alphabet="abcXYZ019._-", min_size=1, max_size=64),
+    st.text(
+        alphabet=st.characters(min_codepoint=0x21, max_codepoint=0x7E), min_size=1, max_size=100
+    ),
+)
+
+
+@settings(max_examples=100)
+@given(candidate=_correlation_ids)
+def test_property_error_bodies_repeat_the_response_header_and_hide_input(
+    candidate: str,
+) -> None:
+    headers = {"X-Correlation-Id": candidate}
+    responses = [
+        _PROPERTY_CLIENT.get("/domain", headers=headers),
+        _PROPERTY_CLIENT.get("/boom", headers=headers),
+        _PROPERTY_CLIENT.post("/validate", json={"text": 1, "extra": SECRET_TEXT}, headers=headers),
+    ]
+
+    for response in responses:
+        returned = response.headers["x-correlation-id"]
+        assert _SAFE_PATTERN.fullmatch(returned)
+        assert response.json()["error"]["correlation_id"] == returned
+        if _SAFE_PATTERN.fullmatch(candidate):
+            assert returned == candidate
+    assert "input" not in responses[2].text
+    assert SECRET_TEXT not in responses[2].text
