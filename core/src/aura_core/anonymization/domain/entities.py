@@ -19,3 +19,11 @@ class TextToAnonymize:
 class AnonymizedItem:
     record_id: RecordId
     text: AnonymizedText
+
+
+@dataclass(frozen=True, slots=True)
+class NameSpan:
+    """Half-open character range [start, end) of a person name in a text."""
+
+    start: int
+    end: int
