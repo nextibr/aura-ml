@@ -2,6 +2,7 @@
 
 from fastapi import FastAPI
 
+from aura_serving.anonymization.presentation.routes import build_anonymize_router
 from aura_serving.main.container import Container, build_container
 from aura_serving.shared.presentation.correlation_id import CorrelationIdMiddleware
 from aura_serving.shared.presentation.error_handler import register_error_handlers
@@ -20,4 +21,5 @@ def create_app(container: Container | None = None) -> FastAPI:
             model_version=resolved.model_version,
         )
     )
+    app.include_router(build_anonymize_router(get_use_case=resolved.get_anonymize_texts_use_case))
     return app

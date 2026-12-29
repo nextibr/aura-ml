@@ -26,4 +26,4 @@ class InvalidRequestError(DomainError):
 
 
 class AnonymizerNotReadyError(DomainError):
-    code = "ANONYMIZER_NOT_READY"
+    code = "ANONYMIZER_UNAVAILABLE"

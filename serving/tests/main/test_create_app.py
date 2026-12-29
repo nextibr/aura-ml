@@ -28,6 +28,6 @@ def test_health_returns_503_error_response_when_anonymizer_is_not_loaded() -> No
 
     assert response.status_code == 503
     body = response.json()
-    assert body["error"]["code"] == "ANONYMIZER_NOT_READY"
+    assert body["error"]["code"] == "ANONYMIZER_UNAVAILABLE"
     assert body["error"]["correlation_id"] == "req-1"
     assert response.headers["x-correlation-id"] == "req-1"
