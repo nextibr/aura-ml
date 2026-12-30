@@ -10,6 +10,8 @@
             "type": "string"
           },
           "text": {
+            "description": "Masked text, 1 to 2000 characters.",
+            "maxLength": 2000,
             "title": "Text",
             "type": "string"
           }
@@ -25,6 +27,7 @@
         "additionalProperties": false,
         "properties": {
           "items": {
+            "description": "Texts to anonymize. At most ML_MAX_BATCH_SIZE items per request (default 100), otherwise 413 BATCH_TOO_LARGE.",
             "items": {
               "$ref": "#/components/schemas/AnonymizeItem"
             },
