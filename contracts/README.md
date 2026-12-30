@@ -3,7 +3,7 @@
 Contratos compartilhados com o `aura-back`. Mudou aqui, mude lá no mesmo ciclo.
 
 - `anonymization-corpus/cases.jsonl`: casos de teste de anonimização. Os dois repositórios precisam passar neles (ver abaixo).
-- `openapi.json`: contrato HTTP exportado do FastAPI (`/health`, `/v1/analyze`, `/v1/anonymize`). Ainda não gerado.
+- `openapi.json`: contrato HTTP exportado do FastAPI (`/health`, `/v1/anonymize`). `/v1/analyze` entra quando a rota existir. Gere com `uv run python serving/scripts/export_openapi.py`; `serving/tests/contract/test_openapi_contract.py` falha se o arquivo divergir do app.
 
 Decisão da técnica de NER, risco residual de LGPD e gatilho de revisão: [`docs/anonymization-ner-decision.md`](../docs/anonymization-ner-decision.md).
 
