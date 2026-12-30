@@ -21,12 +21,12 @@ logger = logging.getLogger(__name__)
 
 INTERNAL_ERROR_CODE = "INTERNAL_ERROR"
 INTERNAL_ERROR_MESSAGE = "Unexpected error"
-VALIDATION_ERROR_CODE = "VALIDATION_ERROR"
+INVALID_REQUEST_CODE = "INVALID_REQUEST"
 
 _STATUS_BY_DOMAIN_CODE: dict[str, int] = {
     "BATCH_TOO_LARGE": 413,
     "INVALID_REQUEST": 422,
-    "ANONYMIZER_NOT_READY": 503,
+    "ANONYMIZER_UNAVAILABLE": 503,
     "MODEL_UNAVAILABLE": 503,
 }
 
@@ -59,7 +59,7 @@ def _handle_validation_error(request: Request, exc: Exception) -> JSONResponse:
     fields = sorted({".".join(str(part) for part in error["loc"]) for error in exc.errors()})
     return build_error_response(
         status_code=422,
-        code=VALIDATION_ERROR_CODE,
+        code=INVALID_REQUEST_CODE,
         message=f"Invalid request fields: {', '.join(fields)}" if fields else "Invalid request",
         correlation_id=get_correlation_id(request),
     )

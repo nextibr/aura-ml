@@ -15,7 +15,7 @@ from aura_core.shared.kernel.result import Err, Ok
 def test_domain_errors_have_stable_codes() -> None:
     assert BatchTooLargeError("x").code == "BATCH_TOO_LARGE"
     assert InvalidRequestError("x").code == "INVALID_REQUEST"
-    assert AnonymizerNotReadyError("x").code == "ANONYMIZER_NOT_READY"
+    assert AnonymizerNotReadyError("x").code == "ANONYMIZER_UNAVAILABLE"
     assert isinstance(BatchTooLargeError("x"), DomainError)
 
 

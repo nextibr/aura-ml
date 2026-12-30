@@ -58,7 +58,7 @@ def test_validation_error_does_not_echo_input() -> None:
 
     body = response.json()
     assert response.status_code == 422
-    assert body["error"]["code"] == "VALIDATION_ERROR"
+    assert body["error"]["code"] == "INVALID_REQUEST"
     assert body["error"]["correlation_id"] == response.headers["x-correlation-id"]
     assert "input" not in response.text
     assert SECRET_TEXT not in response.text

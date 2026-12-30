@@ -1,0 +1,33 @@
+"""`POST /v1/anonymize`: validates, calls one use case, lets the global handler translate errors."""
+
+from collections.abc import Callable
+
+from fastapi import APIRouter
+
+from aura_core.anonymization.application.anonymize_texts_use_case import AnonymizeTextsUseCase
+from aura_core.anonymization.domain.errors import AnonymizerNotReadyError
+from aura_core.shared.kernel.result import Err
+from aura_serving.anonymization.presentation.mappers import (
+    to_anonymize_input,
+    to_anonymize_response,
+)
+from aura_serving.anonymization.presentation.schemas import AnonymizeRequest, AnonymizeResponse
+
+
+def build_anonymize_router(
+    *, get_use_case: Callable[[], AnonymizeTextsUseCase | None]
+) -> APIRouter:
+    router = APIRouter()
+
+    @router.post("/v1/anonymize")
+    def anonymize(request: AnonymizeRequest) -> AnonymizeResponse:
+        use_case = get_use_case()
+        if use_case is None:
+            # Fail closed: never return unprocessed text as if it were anonymized.
+            raise AnonymizerNotReadyError("Anonymizer is not loaded")
+        result = use_case.execute(to_anonymize_input(request))
+        if isinstance(result, Err):
+            raise result.error
+        return to_anonymize_response(result.value)
+
+    return router
