@@ -26,6 +26,8 @@ training/artifacts/
 *.bin
 *.safetensors
 *.jsonl
+# Corpus sintetico de anonimizacao e versionado (sem dados reais)
+!contracts/anonymization-corpus/cases.jsonl
 
 # Sistema Operacional / IDEs
 .DS_Store

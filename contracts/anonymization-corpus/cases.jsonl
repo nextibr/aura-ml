@@ -1,0 +1,52 @@
+{"id": "case-001", "category": "name_after_trigger", "input": "meu nome é Camila e eu amei esse batom", "expected": "meu nome é [nome] e eu amei esse batom"}
+{"id": "case-002", "category": "name_after_trigger", "input": "meu nome é Fernanda Lima e comprei o kit ontem", "expected": "meu nome é [nome] e comprei o kit ontem"}
+{"id": "case-003", "category": "name_after_trigger", "input": "sou a Juliana e uso esse protetor todo dia", "expected": "sou a [nome] e uso esse protetor todo dia"}
+{"id": "case-004", "category": "name_after_trigger", "input": "sou o Rafael e minha esposa pediu esse perfume", "expected": "sou o [nome] e minha esposa pediu esse perfume"}
+{"id": "case-005", "category": "name_after_trigger", "input": "aqui é a Bianca queria saber se serve para pele oleosa", "expected": "aqui é a [nome] queria saber se serve para pele oleosa"}
+{"id": "case-006", "category": "name_after_trigger", "input": "aqui é o Thiago o frete chegou rápido", "expected": "aqui é o [nome] o frete chegou rápido"}
+{"id": "case-007", "category": "name_after_trigger", "input": "me chamo Larissa Martins Souza e adorei a base", "expected": "me chamo [nome] e adorei a base"}
+{"id": "case-008", "category": "name_after_trigger", "input": "eu sou a Patrícia vendedora e recomendo demais", "expected": "eu sou a [nome] vendedora e recomendo demais"}
+{"id": "case-009", "category": "name_after_trigger", "input": "Oi gente, meu nome é Luana!", "expected": "Oi gente, meu nome é [nome]!"}
+{"id": "case-010", "category": "name_after_trigger", "input": "MEU NOME É Carolina e eu quero o link", "expected": "MEU NOME É [nome] e eu quero o link"}
+{"id": "case-011", "category": "capitalized_first_name", "input": "A Mariana disse que esse batom dura o dia todo", "expected": "A [nome] disse que esse batom dura o dia todo"}
+{"id": "case-012", "category": "capitalized_first_name", "input": "Minha amiga Beatriz me indicou o sérum", "expected": "Minha amiga [nome] me indicou o sérum"}
+{"id": "case-013", "category": "capitalized_first_name", "input": "Valeu Gustavo pela dica do hidratante", "expected": "Valeu [nome] pela dica do hidratante"}
+{"id": "case-014", "category": "capitalized_first_name", "input": "Obrigada Aline, comprei hoje", "expected": "Obrigada [nome], comprei hoje"}
+{"id": "case-015", "category": "capitalized_first_name", "input": "A Sabrina testou e não gostou do cheiro", "expected": "A [nome] testou e não gostou do cheiro"}
+{"id": "case-016", "category": "capitalized_first_name", "input": "Quem mandou foi o Diego, chegou certinho", "expected": "Quem mandou foi o [nome], chegou certinho"}
+{"id": "case-017", "category": "beauty_term_not_name", "input": "Amei o tom Rosa desse batom", "expected": "Amei o tom Rosa desse batom"}
+{"id": "case-018", "category": "beauty_term_not_name", "input": "A cor Nude ficou perfeita na minha pele", "expected": "A cor Nude ficou perfeita na minha pele"}
+{"id": "case-019", "category": "beauty_term_not_name", "input": "Tem o Marrom em versão matte?", "expected": "Tem o Marrom em versão matte?"}
+{"id": "case-020", "category": "beauty_term_not_name", "input": "O Coral ficou lindo com bronzeado", "expected": "O Coral ficou lindo com bronzeado"}
+{"id": "case-021", "category": "beauty_term_not_name", "input": "Quero o gloss Pêssego e o Vinho", "expected": "Quero o gloss Pêssego e o Vinho"}
+{"id": "case-022", "category": "beauty_term_not_name", "input": "O esmalte Vermelho Cereja secou rápido", "expected": "O esmalte Vermelho Cereja secou rápido"}
+{"id": "case-023", "category": "beauty_term_not_name", "input": "Esse Bege serve para pele clara?", "expected": "Esse Bege serve para pele clara?"}
+{"id": "case-024", "category": "beauty_term_not_name", "input": "Comprei o Lilás e o Violeta", "expected": "Comprei o Lilás e o Violeta"}
+{"id": "case-025", "category": "beauty_term_not_name", "input": "A paleta Terracota é a minha favorita", "expected": "A paleta Terracota é a minha favorita"}
+{"id": "case-026", "category": "beauty_term_not_name", "input": "O Dourado deu um brilho incrível", "expected": "O Dourado deu um brilho incrível"}
+{"id": "case-027", "category": "emoji", "input": "Amei demais 😍😍 chegou rápido", "expected": "Amei demais 😍😍 chegou rápido"}
+{"id": "case-028", "category": "emoji", "input": "Meu nome é Paula 💄 e quero esse tom", "expected": "Meu nome é [nome] 💄 e quero esse tom"}
+{"id": "case-029", "category": "emoji", "input": "🔥🔥🔥 melhor base que já usei", "expected": "🔥🔥🔥 melhor base que já usei"}
+{"id": "case-030", "category": "emoji", "input": "A Renata 😂 jura que é igual ao outro", "expected": "A [nome] 😂 jura que é igual ao outro"}
+{"id": "case-031", "category": "emoji", "input": "Cor Nude 🤎 combina com tudo", "expected": "Cor Nude 🤎 combina com tudo"}
+{"id": "case-032", "category": "masked_pii", "input": "me chama no [telefone] que eu explico", "expected": "me chama no [telefone] que eu explico", "raw": "me chama no (11) 91234-5678 que eu explico"}
+{"id": "case-033", "category": "masked_pii", "input": "manda para [email] por favor", "expected": "manda para [email] por favor", "raw": "manda para ana.teste@exemplo.com por favor"}
+{"id": "case-034", "category": "masked_pii", "input": "segue [usuario] no perfil", "expected": "segue [usuario] no perfil", "raw": "segue @loja.teste no perfil"}
+{"id": "case-035", "category": "masked_pii", "input": "olha o produto em [link]", "expected": "olha o produto em [link]", "raw": "olha o produto em https://exemplo.com/p/123"}
+{"id": "case-036", "category": "masked_pii", "input": "meu cpf é [documento] para a nota", "expected": "meu cpf é [documento] para a nota", "raw": "meu cpf é 123.456.789-09 para a nota"}
+{"id": "case-037", "category": "masked_pii", "input": "cnpj [documento] da loja", "expected": "cnpj [documento] da loja", "raw": "cnpj 12.345.678/0001-95 da loja"}
+{"id": "case-038", "category": "masked_pii", "input": "meu nome é Isabela e meu zap é [telefone]", "expected": "meu nome é [nome] e meu zap é [telefone]", "raw": "meu nome é Isabela e meu zap é 11 91234-5678"}
+{"id": "case-039", "category": "masked_pii", "input": "A Helena mandou [email] para o suporte", "expected": "A [nome] mandou [email] para o suporte", "raw": "A Helena mandou helena.teste@exemplo.com para o suporte"}
+{"id": "case-040", "category": "masked_pii", "input": "[usuario] me indicou, sou a Vitória", "expected": "[usuario] me indicou, sou a [nome]", "raw": "@amiga_teste me indicou, sou a Vitória"}
+{"id": "case-041", "category": "masked_pii", "input": "Tom Rosa, chama no [telefone] ou [email]", "expected": "Tom Rosa, chama no [telefone] ou [email]"}
+{"id": "case-042", "category": "no_name", "input": "Chegou rápido e bem embalado", "expected": "Chegou rápido e bem embalado"}
+{"id": "case-043", "category": "no_name", "input": "O produto não é igual ao da foto", "expected": "O produto não é igual ao da foto"}
+{"id": "case-044", "category": "no_name", "input": "Alguém sabe se serve para pele sensível?", "expected": "Alguém sabe se serve para pele sensível?"}
+{"id": "case-045", "category": "no_name", "input": "Muito caro para o que entrega", "expected": "Muito caro para o que entrega"}
+{"id": "case-046", "category": "no_name", "input": "Cheiro forte demais, não gostei", "expected": "Cheiro forte demais, não gostei"}
+{"id": "case-047", "category": "no_name", "input": "Qual o prazo de entrega para o Nordeste?", "expected": "Qual o prazo de entrega para o Nordeste?"}
+{"id": "case-048", "category": "multiple_names", "input": "A Amanda e a Priscila compraram o mesmo kit", "expected": "A [nome] e a [nome] compraram o mesmo kit"}
+{"id": "case-049", "category": "multiple_names", "input": "Meu nome é Elisa, minha irmã Marcela também quer", "expected": "Meu nome é [nome], minha irmã [nome] também quer"}
+{"id": "case-050", "category": "multiple_names", "input": "Obrigada Natália e Roberto pelas dicas", "expected": "Obrigada [nome] e [nome] pelas dicas"}
+{"id": "case-051", "category": "multiple_names", "input": "Sou a Daniela, o Marcos e a Joana recomendaram", "expected": "Sou a [nome], o [nome] e a [nome] recomendaram"}
+{"id": "case-052", "category": "multiple_names", "input": "A Camila e a Renata amaram o tom Rosa", "expected": "A [nome] e a [nome] amaram o tom Rosa"}
