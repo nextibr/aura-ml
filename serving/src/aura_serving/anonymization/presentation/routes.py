@@ -12,6 +12,11 @@ from aura_serving.anonymization.presentation.mappers import (
     to_anonymize_response,
 )
 from aura_serving.anonymization.presentation.schemas import AnonymizeRequest, AnonymizeResponse
+from aura_serving.shared.presentation.error_schemas import (
+    INTERNAL_ERROR_DESCRIPTION,
+    UNAVAILABLE_DESCRIPTION,
+    describe_error_responses,
+)
 
 
 def build_anonymize_router(
@@ -19,7 +24,17 @@ def build_anonymize_router(
 ) -> APIRouter:
     router = APIRouter()
 
-    @router.post("/v1/anonymize")
+    @router.post(
+        "/v1/anonymize",
+        responses=describe_error_responses(
+            {
+                413: "Batch above ML_MAX_BATCH_SIZE (BATCH_TOO_LARGE).",
+                422: "Invalid request (INVALID_REQUEST).",
+                500: INTERNAL_ERROR_DESCRIPTION,
+                503: UNAVAILABLE_DESCRIPTION,
+            }
+        ),
+    )
     def anonymize(request: AnonymizeRequest) -> AnonymizeResponse:
         use_case = get_use_case()
         if use_case is None:
